@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary -->
+    <title>Penuel Pentecostal Church — We Meet God at Penuel</title>
+    <meta
+      name="description"
+      content="A Pentecostal church on Grace Avenue. Sunday service at 10am, midweek prayer Wednesdays, youth night Fridays. Everyone welcome, come as you are."
+    />
+    <link rel="canonical" href="https://penuelpentecostalchurch.org/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#38301f" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="color-scheme" content="light" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Penuel Pentecostal Church" />
+    <meta property="og:title" content="Penuel Pentecostal Church — We Meet God at Penuel" />
+    <meta
+      property="og:description"
+      content="A Pentecostal church on Grace Avenue. Sunday service at 10am. Everyone welcome, come as you are."
+    />
+    <meta property="og:url" content="https://penuelpentecostalchurch.org/" />
+    <meta property="og:image" content="https://penuelpentecostalchurch.org/images/hero-worship.jpg" />
+    <meta property="og:image:alt" content="The congregation of Penuel Pentecostal Church in worship" />
+    <meta property="og:locale" content="en" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Penuel Pentecostal Church" />
+    <meta
+      name="twitter:description"
+      content="Sunday service at 10am on Grace Avenue. Everyone welcome, come as you are."
+    />
+    <meta name="twitter:image" content="https://penuelpentecostalchurch.org/images/hero-worship.jpg" />
+
+    <!-- Optional API override. Production uses the same-origin /api default. -->
+    <meta name="api-base" content="/api" />
+
+    <!-- The hero image is the Largest Contentful Paint element: fetch it early. -->
+    <link rel="preload" as="image" href="/images/hero-worship.jpg" fetchpriority="high" />
+
+    <!-- Structured data helps Google show service times directly in results. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Church",
+        "name": "Penuel Pentecostal Church",
+        "url": "https://penuelpentecostalchurch.org",
+        "image": "https://penuelpentecostalchurch.org/images/church-building.jpg",
+        "description": "A Pentecostal church where people meet God honestly, follow Jesus for the long haul, and serve the community with open hands.",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "24 Grace Avenue",
+          "addressLocality": "City Centre"
+        },
+        "openingHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:00", "closes": "13:00" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "19:00", "closes": "21:00" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "19:30", "closes": "21:30" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="preloader" class="preloader" aria-hidden="true">
+      <div class="preloader-inner">
+        <div class="preloader-name">PENUEL</div>
+        <div class="preloader-sub">PENTECOSTAL CHURCH</div>
+        <div>
+          <span class="preloader-dot"></span>
+          <span class="preloader-dot"></span>
+          <span class="preloader-dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="root"></div>
+
+    <noscript>
+      <p style="font-family: Georgia, serif; padding: 2rem; text-align: center">
+        Penuel Pentecostal Church, 24 Grace Avenue. Sunday service at 10am,
+        everyone welcome. Please turn on JavaScript to see the rest of this
+        page, or phone the office on +254 700 123 456.
+      </p>
+    </noscript>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

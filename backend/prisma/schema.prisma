@@ -1,0 +1,166 @@
+// Penuel Pentecostal Church — Database Schema (PostgreSQL / Render Postgres)
+// -------------------------------------------------------------------------
+// The production Render service receives DATABASE_URL from the Render
+// Postgres resource through the repository-root render.yaml Blueprint.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+}
+
+// ---- authentication -------------------------------------------------
+
+model Admin {
+  id             String    @id @default(uuid())
+  email          String    @unique
+  passwordHash   String
+  name           String
+  role           String    @default("editor") // editor | super_admin
+  // Brute-force protection: lock the account after repeated failures.
+  failedAttempts Int       @default(0)
+  lockedUntil    DateTime?
+  lastLoginAt    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  refreshTokens RefreshToken[]
+
+  @@map("admins")
+}
+
+model RefreshToken {
+  // Only a SHA-256 hash of the token is stored. A database leak therefore
+  // does not hand an attacker usable sessions.
+  id        String   @id @default(uuid())
+  tokenHash String   @unique
+  adminId   String
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime @default(now())
+
+  admin Admin @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@index([adminId])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
+}
+
+// ---- public content -------------------------------------------------
+
+model Sermon {
+  id        String   @id @default(uuid())
+  day       Int
+  month     String
+  title     String
+  scripture String
+  preacher  String
+  audioUrl  String?
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([published, createdAt])
+  @@map("sermons")
+}
+
+model Event {
+  id        String   @id @default(uuid())
+  day       String
+  month     String
+  title     String
+  time      String
+  type      String   @default("Upcoming Event")
+  detail    String
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([published, createdAt])
+  @@map("events")
+}
+
+model Announcement {
+  id        String   @id @default(uuid())
+  day       String
+  month     String
+  title     String
+  time      String
+  type      String   @default("Announcement")
+  detail    String
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([published, createdAt])
+  @@map("announcements")
+}
+
+model Testimony {
+  id        String   @id @default(uuid())
+  name      String
+  role      String
+  quote     String
+  featured  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@map("testimonies")
+}
+
+model Service {
+  id          String  @id @default(uuid())
+  day         String
+  time        String
+  name        String
+  description String
+  featured    Boolean @default(false)
+  sortOrder   Int     @default(0)
+
+  @@map("services")
+}
+
+// ---- inbound messages ------------------------------------------------
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  subject   String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([read])
+  @@map("contact_messages")
+}
+
+model PrayerRequest {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  message   String
+  prayed    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("prayer_requests")
+}
+
+// ---- audit -----------------------------------------------------------
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  actor     String
+  action    String
+  target    String?
+  details   String?
+  ip        String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("audit_logs")
+}

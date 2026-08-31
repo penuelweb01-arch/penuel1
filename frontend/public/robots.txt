@@ -1,0 +1,20 @@
+# Penuel Pentecostal Church — https://penuelpentecostalchurch.org
+
+User-agent: *
+Allow: /
+
+# Staff area — never index. (Access is enforced by authentication;
+# this simply keeps the paths out of search results.)
+Disallow: /office/
+Disallow: /office
+
+# Common probe paths that do not exist here.
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /login
+Disallow: /api/
+
+# Politeness: keep aggressive crawlers from hammering the free tier.
+Crawl-delay: 1
+
+Sitemap: https://penuelpentecostalchurch.org/sitemap.xml
